@@ -76,6 +76,8 @@ LAYERS    = [25, 26]
 ENDCAPS   = ["Minus"]
 CASSETTES = [1,2,3,4,5,6]
 
+# HGCAL/EndCap_Minus/Layer_25/Cassette_3/econdQualityCassette_3
+
 # Titles must stay in sync with hgcal_workspace() in workspaces-online.py.
 # The endcap must be part of the title itself (not a subfolder), because the
 # quick collection names entries by the last path component only.
@@ -97,8 +99,14 @@ for endcap in ENDCAPS:
                 (f"ADC - {endcap} - Layer {layer} - Cassette {cassette}",
                  f"{cassette_base}/hex_avgadc_layer_{layer}"),
 
+                (f"CM ADC - {endcap} - Layer {layer} - Cassette {cassette}",
+                 f"{cassette_base}/hex_avgcm_layer_{layer}"),
+
                 (f"Noise - {endcap} - Layer {layer} - Cassette {cassette}",
                  f"{cassette_base}/hex_stdadc_layer_{layer}"),
+
+                (f"econd quality - {endcap} - Layer {layer} - Cassette {cassette}",
+                 f"{cassette_base}/econdQualityCassette_{cassette}"),
             ]
 
 ### "HGCAL/EventInfo/iRun"
