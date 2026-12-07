@@ -34,7 +34,7 @@ def hgcal_workspace(server,
         histogram_types : which histogram types to include per cassette
     """
     # Histogram type -> layout title prefix used in hgcal-layouts.py
-    titles = {'avgadc': 'ADC', 'stdadc': 'Noise', 'avgcm': 'CM ADC', 'econdQuality': 'econd quality'}
+    titles = {'avgadc': 'ADC', 'stdadc': 'Noise', 'avgcm': 'CM ADC', 'bx0': 'BX0_energy', 'econdQuality': 'ECON-D quality', 'econtQuality': 'ECON-T quality'}
     content = []
 
     for endcap in endcaps:
@@ -61,7 +61,7 @@ def hgcal_workspace(server,
 LAYERS     = [25, 26]
 ENDCAPS    = ['Minus']
 CASSETTES  = [1,2,3,4,5,6]
-HIST_TYPES = ['avgadc', 'stdadc', 'avgcm', 'econdQuality']
+HIST_TYPES = ['avgadc', 'stdadc', 'avgcm', 'bx0', 'econdQuality', 'econtQuality']
 
 hgcal_workspace(server,
                 layers=LAYERS,

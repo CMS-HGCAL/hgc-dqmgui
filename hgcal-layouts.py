@@ -26,29 +26,37 @@ CASSETTES = [1,2,3,4,5,6]
 cassette_layout = []
 for endcap in ENDCAPS:
     for layer in LAYERS:
-        base = f"HGCAL/EndCap_{endcap}/Layer_{layer}"
+        base_DAQ = f"HGCAL/EndCap_{endcap}/Layer_{layer}"
+        base_TPG = f"HGCAL/Trigger/Endcap_{endcap}/Layer_{layer}"
 
         # Modules in a layer
         cassette_layout.append(
             (f"Average ADC per module - {endcap} - Layer {layer}",
-             f"{base}/module_avgadc_layer_{layer}")
+             f"{base_DAQ}/module_avgadc_layer_{layer}")
         )
 
         # Cassette-level
         for cassette in CASSETTES:
-            cassette_base = f"{base}/Cassette_{cassette}"
+            cassette_base_DAQ = f"{base_DAQ}/Cassette_{cassette}"
+            cassette_base_TPG = f"{base_TPG}/Cassette_{cassette}"
             cassette_layout += [
                 (f"ADC - {endcap} - Layer {layer} - Cassette {cassette}",
-                 f"{cassette_base}/hex_avgadc_layer_{layer}"),
+                 f"{cassette_base_DAQ}/hex_avgadc_layer_{layer}"),
 
                 (f"CM ADC - {endcap} - Layer {layer} - Cassette {cassette}",
-                 f"{cassette_base}/hex_avgcm_layer_{layer}"),
+                 f"{cassette_base_DAQ}/hex_avgcm_layer_{layer}"),
 
                 (f"Noise - {endcap} - Layer {layer} - Cassette {cassette}",
-                 f"{cassette_base}/hex_stdadc_layer_{layer}"),
+                 f"{cassette_base_DAQ}/hex_stdadc_layer_{layer}"),
 
-                (f"econd quality - {endcap} - Layer {layer} - Cassette {cassette}",
-                 f"{cassette_base}/econdQualityCassette_{cassette}"),
+                (f"ECON-D quality - {endcap} - Layer {layer} - Cassette {cassette}",
+                 f"{cassette_base_DAQ}/econdQualityCassette_{cassette}"),
+
+                (f"BX0_energy - {endcap} - Layer {layer} - Cassette {cassette}",
+                 f"{cassette_base_TPG}/BX0_energy"),
+
+                (f"ECON-T quality - {endcap} - Layer {layer} - Cassette {cassette}",
+                 f"{cassette_base_TPG}/econtQualityCassette_{cassette}"),
             ]
 
 ### "HGCAL/EventInfo/iRun"
